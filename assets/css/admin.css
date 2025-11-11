@@ -1,0 +1,172 @@
+/**
+ * WooCommerce Master Packing List - Admin Styles
+ */
+
+.wc-mpl-wrap {
+    max-width: 1400px;
+}
+
+.wc-mpl-actions {
+    margin: 20px 0;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+}
+
+.wc-mpl-actions .button {
+    margin-right: 10px;
+}
+
+.wc-mpl-summary {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f0f0f1;
+    border-left: 4px solid #2271b1;
+    border-radius: 4px;
+}
+
+.wc-mpl-summary p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.wc-mpl-table {
+    margin-top: 20px;
+    background: #fff;
+}
+
+.wc-mpl-table th {
+    font-weight: 600;
+}
+
+.wc-mpl-col-sku {
+    width: 150px;
+}
+
+.wc-mpl-col-name {
+    width: auto;
+}
+
+.wc-mpl-col-quantity {
+    width: 150px;
+    text-align: center;
+}
+
+.wc-mpl-col-orders {
+    width: 300px;
+    font-size: 12px;
+}
+
+/* Print Styles */
+@media print {
+    /* Hide WordPress admin elements */
+    #wpadminbar,
+    #adminmenumain,
+    .update-nag,
+    .notice,
+    .no-print {
+        display: none !important;
+    }
+
+    /* Hide action buttons */
+    .wc-mpl-actions {
+        display: none !important;
+    }
+
+    /* Adjust main content */
+    #wpcontent,
+    #wpbody-content,
+    .wc-mpl-wrap {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+
+    /* Page setup */
+    @page {
+        size: letter landscape;
+        margin: 0.5in;
+    }
+
+    body {
+        background: white;
+    }
+
+    /* Header */
+    .wc-mpl-wrap h1 {
+        font-size: 24px;
+        margin: 0 0 15px 0;
+        padding: 0;
+        border-bottom: 3px solid #000;
+        padding-bottom: 10px;
+    }
+
+    /* Summary */
+    .wc-mpl-summary {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        margin-bottom: 20px;
+        page-break-inside: avoid;
+    }
+
+    /* Table */
+    .wc-mpl-table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 11px;
+    }
+
+    .wc-mpl-table thead {
+        background: #333 !important;
+        color: white !important;
+    }
+
+    .wc-mpl-table th {
+        border: 1px solid #000 !important;
+        padding: 8px !important;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .wc-mpl-table td {
+        border: 1px solid #ddd !important;
+        padding: 6px !important;
+    }
+
+    .wc-mpl-table tbody tr {
+        page-break-inside: avoid;
+    }
+
+    /* Striping for readability */
+    .wc-mpl-table tbody tr:nth-child(even) {
+        background-color: #f9f9f9 !important;
+    }
+
+    /* Column widths for print */
+    .wc-mpl-col-sku {
+        width: 15%;
+    }
+
+    .wc-mpl-col-name {
+        width: 45%;
+    }
+
+    .wc-mpl-col-quantity {
+        width: 15%;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .wc-mpl-col-orders {
+        width: 25%;
+        font-size: 10px;
+    }
+
+    /* Force print colors */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+}
